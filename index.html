@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="古典吉他五线谱读谱与把位对照练习：随机出音符，在指板上找位置，卡住时查看提示。">
+  <meta name="theme-color" content="#f2ecdf">
+  <link rel="canonical" href="https://nidayeaaa.github.io/classical-guitar-fretboard-trainer/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2320382f'/%3E%3Cg stroke='%23e9dfc9' stroke-width='2'%3E%3Cpath d='M18 14v36M25 14v36M32 14v36M39 14v36M46 14v36'/%3E%3C/g%3E%3Ccircle cx='25' cy='26' r='3.4' fill='%23c46a43'/%3E%3Ccircle cx='39' cy='38' r='3.4' fill='%23c46a43'/%3E%3C/svg%3E">
+  <title>把位练习 · 古典吉他读谱找音</title>
+  <meta property="og:title" content="把位练习 · 古典吉他读谱找音">
+  <meta property="og:description" content="随机五线谱音符、指板作答、提示与同音异位。零依赖、离线可用的古典吉他把位练习。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nidayeaaa.github.io/classical-guitar-fretboard-trainer/">
+  <meta property="og:image" content="https://nidayeaaa.github.io/classical-guitar-fretboard-trainer/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://nidayeaaa.github.io/classical-guitar-fretboard-trainer/preview.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#fretboard">跳到指板</a>
+  <div class="page-texture" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="17" fill="#20382f"></rect>
+        <g stroke="#e9dfc9" stroke-width="1.6" opacity=".85">
+          <path d="M18 13v38M25 13v38M32 13v38M39 13v38M46 13v38"></path>
+        </g>
+        <circle cx="25" cy="26" r="3.2" fill="#c46a43"></circle>
+        <circle cx="39" cy="38" r="3.2" fill="#c46a43"></circle>
+        <path d="M17 49h30" stroke="#c9a45f" stroke-width="2.2" stroke-linecap="round"></path>
+      </svg>
+      <div class="brand-copy">
+        <p class="eyebrow">Classical guitar · Fretboard</p>
+        <h1>把位练习</h1>
+        <p class="subtitle">看谱找音，随机出题；想不起把位时，看一眼提示。</p>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="练习统计">
+      <div class="stat">
+        <strong id="stat-solved">0</strong>
+        <span>本组完成</span>
+      </div>
+      <div class="stat">
+        <strong id="stat-streak">0</strong>
+        <span>无提示连对</span>
+      </div>
+      <div class="stat">
+        <strong id="stat-rate">—</strong>
+        <span>首次答对率</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="toolbar-group range-group">
+        <span class="toolbar-label">练习范围</span>
+        <div class="segmented" id="range-control" role="group" aria-label="选择练习把位范围">
+          <button type="button" class="seg-btn" data-max="3" aria-pressed="false">
+            <span>开放把位</span><small>0–3 品</small>
+          </button>
+          <button type="button" class="seg-btn is-active" data-max="5" aria-pressed="true">
+            <span>基础把位</span><small>0–5 品</small>
+          </button>
+          <button type="button" class="seg-btn" data-max="12" aria-pressed="false">
+            <span>全指板</span><small>0–12 品</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-sep" aria-hidden="true"></div>
+
+      <label class="switch" for="accidentals-toggle">
+        <input type="checkbox" id="accidentals-toggle">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-copy">加入升号 <small>♯</small></span>
+      </label>
+
+      <p class="tuning-note"><span class="tuning-dot"></span>标准调弦 <b>E A D G B E</b></p>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="practice-grid">
+      <section class="card staff-card" aria-labelledby="staff-title">
+        <header class="card-head">
+          <div class="card-title">
+            <span class="section-index">01</span>
+            <h2 id="staff-title">谱面</h2>
+          </div>
+          <div class="staff-meta">
+            <span class="meta-pill">高音谱号</span>
+            <span class="meta-pill meta-pill-quiet" id="range-label">0–5 品 · 自然音</span>
+          </div>
+        </header>
+
+        <div class="staff-stage">
+          <div class="staff-question-meta">
+            <span class="question-number" id="question-number">第 1 题</span>
+            <span class="question-sep" aria-hidden="true"></span>
+            <span class="question-mode">随机 · 本组不重复</span>
+          </div>
+          <svg id="staff-svg" class="staff-svg" viewBox="0 0 640 270" role="img" aria-label="高音谱表上的一个音符"></svg>
+        </div>
+
+        <div class="staff-actions">
+          <button type="button" class="btn btn-hint" id="hint-button" aria-controls="hint-content" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 18h6M10 21h4M8.6 14.7A6 6 0 1 1 15.4 14.7c-.8.6-1.2 1.3-1.3 2.1h-4.2c-.1-.8-.5-1.5-1.3-2.1Z"></path>
+            </svg>
+            <span id="hint-button-label">看提示</span>
+            <kbd>H</kbd>
+          </button>
+          <button type="button" class="btn btn-ghost" id="play-button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10v4h4l5 4V6l-5 4H4Z"></path>
+              <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path>
+            </svg>
+            <span>试听</span>
+            <kbd>P</kbd>
+          </button>
+          <button type="button" class="btn btn-primary" id="next-button">
+            <span id="next-button-label">换一题</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 6l6 6-6 6"></path></svg>
+          </button>
+        </div>
+
+        <p class="staff-prompt" id="staff-prompt">
+          <span class="prompt-mark" aria-hidden="true"></span>
+          <span id="staff-prompt-text">在下方指板上，点出这个音的位置。</span>
+        </p>
+      </section>
+
+      <aside class="hint-card" id="hint-card" aria-labelledby="hint-title">
+        <div class="hint-orbit" aria-hidden="true"></div>
+        <header class="card-head card-head-dark">
+          <div class="card-title">
+            <span class="section-index section-index-gold">02</span>
+            <h2 id="hint-title">提示</h2>
+          </div>
+          <span class="meta-pill meta-pill-dark">卡住时再看</span>
+        </header>
+
+        <div class="hint-empty" id="hint-empty">
+          <div class="hint-bulb" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M18 36h12M20 42h8M15.5 29.4A11 11 0 1 1 32.5 29.4c-1.6 1.2-2.3 2.6-2.4 4.1h-9.2c-.1-1.5-.8-2.9-2.4-4.1Z"></path>
+              <path d="M24 8v4M10 17l3 2M38 17l-3 2M6 30h4M42 30h-4"></path>
+            </svg>
+          </div>
+          <h3>先自己找一找</h3>
+          <p>点「看提示」后会显示谱面音名、实际发音、推荐弦品，以及这个音的所有同音位置。</p>
+          <span class="hint-keyline">提示不会替你点指板</span>
+        </div>
+
+        <div class="hint-content" id="hint-content" hidden>
+          <div class="hint-note-head">
+            <span class="hint-kicker">谱面音</span>
+            <div class="hint-big-note" id="hint-note-name">E<sup>5</sup></div>
+            <div class="hint-solfege" id="hint-solfege">mi</div>
+          </div>
+
+          <dl class="hint-facts">
+            <div>
+              <dt>实际发音</dt>
+              <dd id="hint-sounding">E4</dd>
+            </div>
+            <div>
+              <dt>推荐把位</dt>
+              <dd id="hint-position">第 4 弦 · 2 品</dd>
+            </div>
+          </dl>
+
+          <div class="hint-primary">
+            <span class="hint-primary-label">先找这里</span>
+            <strong id="hint-string">第 4 弦（D 弦）</strong>
+            <span id="hint-fret">左手第 2 品</span>
+          </div>
+
+          <div class="hint-alts">
+            <div class="hint-alts-head">
+              <span>同音异位</span>
+              <small>同一个音，不同的弦</small>
+            </div>
+            <div class="alt-list" id="alt-list"></div>
+          </div>
+
+          <p class="hint-lesson" id="hint-lesson"></p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="card fretboard-card" id="fretboard" aria-labelledby="fretboard-title">
+      <header class="card-head fretboard-head">
+        <div class="card-title">
+          <span class="section-index">03</span>
+          <div class="fretboard-heading">
+            <h2 id="fretboard-title">指板</h2>
+            <p>1 弦（高音 E）在最上 · 点击弦上的位置作答</p>
+          </div>
+        </div>
+        <div class="fretboard-tools">
+          <div class="legend" aria-label="图例">
+            <span class="legend-item"><i class="legend-dot legend-dot-open"></i>空弦</span>
+            <span class="legend-item"><i class="legend-dot legend-dot-inlay"></i>品位记号</span>
+          </div>
+          <label class="switch switch-small" for="names-toggle">
+            <input type="checkbox" id="names-toggle">
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-copy">显示音名</span>
+          </label>
+        </div>
+      </header>
+
+      <div class="fretboard-frame">
+        <div class="fretboard-stage">
+          <div class="string-rail" aria-hidden="true">
+            <span class="rail-string" style="top: calc(23.53% + 4px)"><b>1</b><i>E</i></span>
+            <span class="rail-string" style="top: calc(34.12% + 4px)"><b>2</b><i>B</i></span>
+            <span class="rail-string" style="top: calc(44.71% + 4px)"><b>3</b><i>G</i></span>
+            <span class="rail-string" style="top: calc(55.29% + 4px)"><b>4</b><i>D</i></span>
+            <span class="rail-string" style="top: calc(65.88% + 4px)"><b>5</b><i>A</i></span>
+            <span class="rail-string" style="top: calc(76.47% + 4px)"><b>6</b><i>E</i></span>
+          </div>
+          <div class="fretboard-scroll" tabindex="0" aria-label="可横向滚动的吉他指板">
+            <svg id="fretboard-svg" class="fretboard-svg" viewBox="0 0 1180 340" role="group" aria-label="吉他指板，点击任意弦与品位作答"></svg>
+          </div>
+        </div>
+        <p class="scroll-note">左右滑动查看全部品位</p>
+      </div>
+
+      <div class="status-bar" id="status-bar" data-tone="neutral">
+        <span class="status-badge" id="status-badge" aria-hidden="true">i</span>
+        <div class="status-copy">
+          <p id="status-text">先看谱面，再在指板上点击你认为正确的位置。</p>
+          <span id="status-detail">不记得也没关系，点「看提示」。</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><span class="footer-mark">♩</span> 吉他记谱比实际发音高八度 · 谱面 C4 实际发出 C3</p>
+    <p class="shortcuts"><kbd>H</kbd> 提示 <span>·</span> <kbd>P</kbd> 试听 <span>·</span> <kbd>空格</kbd> 下一题</p>
+  </footer>
+
+  <div class="sr-only" id="live-region" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

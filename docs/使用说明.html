@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把位练习 · 详细使用说明</title>
+  <style>
+    :root {
+      --paper: #f4eee2;
+      --card: #fffdf7;
+      --ink: #20302a;
+      --soft: #5f6c64;
+      --faint: #8b9088;
+      --line: #ddd2bf;
+      --green: #20382f;
+      --green-2: #2d4b3e;
+      --terracotta: #b95a36;
+      --gold: #c9a25b;
+      --cream: #f8f1e3;
+      --code: #f2eadb;
+      --serif: Georgia, "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", serif;
+      --sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+      --mono: "Cascadia Mono", Consolas, "SFMono-Regular", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(70rem 35rem at 5% -5%, rgba(255,255,255,.85), transparent 60%),
+        linear-gradient(180deg, #f1e9da 0%, #ebe1cf 100%);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--terracotta); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+    code, kbd {
+      font-family: var(--mono);
+      font-size: .88em;
+    }
+    code {
+      padding: .12em .38em;
+      border: 1px solid rgba(151,130,94,.2);
+      border-radius: 4px;
+      background: var(--code);
+      color: #6f4a2d;
+      white-space: nowrap;
+    }
+    kbd {
+      display: inline-block;
+      min-width: 1.7em;
+      padding: .12em .4em;
+      border: 1px solid rgba(134,114,83,.25);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: #fffaf0;
+      color: var(--soft);
+      text-align: center;
+      line-height: 1.4;
+    }
+    .doc {
+      width: min(860px, calc(100% - 32px));
+      margin: 32px auto;
+      padding: 56px 64px 64px;
+      background: var(--card);
+      box-shadow: 0 24px 70px -38px rgba(54,40,20,.45);
+      border: 1px solid rgba(151,130,94,.21);
+      border-radius: 4px;
+    }
+
+    /* Cover */
+    .cover {
+      position: relative;
+      min-height: 1040px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .cover::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -180px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(201,162,91,.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      top: -64px;
+      right: -124px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(201,162,91,.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .cover-top { position: relative; z-index: 1; }
+    .cover-eyebrow {
+      margin: 0 0 18px;
+      color: var(--terracotta);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .21em;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 72px;
+      font-weight: 600;
+      letter-spacing: .07em;
+      line-height: 1;
+    }
+    .cover-sub {
+      max-width: 580px;
+      margin: 22px 0 0;
+      color: var(--soft);
+      font-size: 18px;
+      letter-spacing: .02em;
+      line-height: 1.7;
+    }
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .pill {
+      padding: 6px 11px;
+      border: 1px solid rgba(151,130,94,.25);
+      border-radius: 99px;
+      color: var(--soft);
+      background: rgba(247,241,229,.75);
+      font-size: 10px;
+      letter-spacing: .05em;
+    }
+    .cover-shot {
+      position: relative;
+      z-index: 1;
+      margin: 34px 0 26px;
+      border: 1px solid rgba(151,130,94,.25);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px -32px rgba(44,33,18,.55);
+    }
+    .cover-shot img { width: 100%; height: auto; }
+    .cover-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .cover-bottom p { margin: 0; color: var(--faint); font-size: 10px; line-height: 1.7; }
+    .cover-index {
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 34px;
+      line-height: 1;
+    }
+    .cover-index small {
+      display: block;
+      margin-top: 7px;
+      color: var(--faint);
+      font-family: var(--sans);
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+
+    /* Typography */
+    .toc {
+      padding: 8px 0 26px;
+      border-bottom: 1px solid var(--line);
+      break-after: page;
+      page-break-after: always;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--terracotta);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0 0 16px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 600;
+      letter-spacing: .045em;
+      line-height: 1.3;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      margin: 30px 0 9px;
+      color: var(--green);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 13px; }
+    .lead { color: var(--soft); font-size: 16px; }
+    .muted { color: var(--faint); }
+    .small { font-size: 12px; }
+    ul, ol { margin: 0 0 15px; padding-left: 1.45em; }
+    li { margin: 5px 0; }
+    strong { color: #17261f; }
+    .section { margin-top: 34px; }
+    .section + .section { border-top: 1px solid rgba(221,210,191,.7); padding-top: 28px; }
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 28px;
+      margin-top: 20px;
+    }
+    .toc-grid a {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+      padding: 5px 0;
+      color: var(--ink);
+      border-bottom: 1px dotted rgba(151,130,94,.22);
+      font-size: 13px;
+    }
+    .toc-grid a:hover { color: var(--terracotta); text-decoration: none; }
+    .toc-grid b {
+      min-width: 22px;
+      color: var(--terracotta);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .toc-note {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-left: 3px solid var(--gold);
+      background: #f7f0e1;
+      color: var(--soft);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* Callouts */
+    .callout {
+      margin: 17px 0 20px;
+      padding: 14px 17px;
+      border: 1px solid rgba(201,162,91,.34);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      background: #f8f1e2;
+      color: #5b533f;
+      font-size: 12.5px;
+      line-height: 1.8;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .callout strong { color: #72501f; }
+    .callout.green {
+      border-color: rgba(61,116,82,.24);
+      border-left-color: #4c8460;
+      background: #edf4ea;
+      color: #435c48;
+    }
+    .callout.terra {
+      border-color: rgba(185,90,54,.24);
+      border-left-color: var(--terracotta);
+      background: #fbeee7;
+      color: #6d4435;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      margin: 15px 0 21px;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      line-height: 1.65;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid rgba(221,210,191,.85);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--green);
+      background: #f2eadb;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+    /* Figure */
+    figure {
+      margin: 18px 0 23px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    figure img {
+      width: 100%;
+      border: 1px solid rgba(151,130,94,.22);
+      border-radius: 9px;
+      box-shadow: 0 10px 24px -22px rgba(44,33,18,.4);
+    }
+    figcaption {
+      margin-top: 8px;
+      color: var(--faint);
+      font-size: 10.5px;
+      line-height: 1.65;
+      text-align: center;
+    }
+    .figure-row {
+      display: grid;
+      grid-template-columns: 1.35fr .9fr;
+      gap: 13px;
+      align-items: start;
+      margin: 18px 0 21px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .figure-row figure { margin: 0; }
+
+    /* Steps */
+    .steps {
+      counter-reset: step;
+      margin: 16px 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+    .steps li {
+      position: relative;
+      margin: 0;
+      padding: 0 0 18px 44px;
+      counter-increment: step;
+    }
+    .steps li::before {
+      content: counter(step, decimal-leading-zero);
+      position: absolute;
+      top: 2px;
+      left: 0;
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 1px solid rgba(185,90,54,.42);
+      border-radius: 50%;
+      color: var(--terracotta);
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .steps li::after {
+      content: "";
+      position: absolute;
+      top: 34px;
+      bottom: 2px;
+      left: 13.5px;
+      width: 1px;
+      background: rgba(185,90,54,.17);
+    }
+    .steps li:last-child { padding-bottom: 0; }
+    .steps li:last-child::after { display: none; }
+    .steps b { display: block; margin-bottom: 2px; color: var(--green); font-size: 13.5px; }
+    .steps span { color: var(--soft); font-size: 12.5px; line-height: 1.75; }
+
+    /* Key-value blocks */
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0 22px;
+      break-inside: avoid;
+    }
+    .fact {
+      padding: 14px 15px;
+      border: 1px solid rgba(151,130,94,.2);
+      border-radius: 9px;
+      background: #faf5ea;
+    }
+    .fact b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .fact span { color: var(--faint); font-size: 10px; line-height: 1.65; }
+
+    .file-tree {
+      margin: 15px 0 20px;
+      padding: 16px 18px;
+      border: 1px solid rgba(151,130,94,.2);
+      border-radius: 8px;
+      background: #f8f2e6;
+      color: #4a564e;
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 1.85;
+      white-space: pre-wrap;
+      break-inside: avoid;
+    }
+    .footer-note {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--faint);
+      font-size: 10px;
+      line-height: 1.75;
+    }
+    .checklist {
+      margin: 15px 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+    .checklist li {
+      position: relative;
+      margin: 7px 0;
+      padding-left: 24px;
+      color: var(--soft);
+      font-size: 12.5px;
+    }
+    .checklist li::before {
+      content: "□";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .doc { width: calc(100% - 18px); margin: 10px auto; padding: 28px 22px 38px; }
+      .cover { min-height: 0; }
+      .cover h1 { font-size: 48px; }
+      .cover-sub { font-size: 15px; }
+      .toc-grid { grid-template-columns: 1fr; }
+      .figure-row { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr; }
+      h2 { font-size: 23px; }
+      table { font-size: 11px; }
+      th, td { padding: 7px 8px; }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 16mm 15mm 16mm;
+      }
+      html, body {
+        background: #fff !important;
+        font-size: 10.5pt;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .doc {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: #fff;
+      }
+      .cover {
+        display: block;
+        min-height: 0;
+        padding-bottom: 0;
+        break-after: page;
+        page-break-after: always;
+      }
+      .cover h1 { font-size: 48pt; }
+      .cover-sub { margin-top: 12px; font-size: 14pt; }
+      .cover-meta { margin-top: 12px; }
+      .cover-shot {
+        width: 92%;
+        margin: 22px auto 20px;
+        box-shadow: none;
+      }
+      .cover-shot img { width: 100%; }
+      .cover-bottom { margin-top: 0; padding-top: 10px; }
+      .toc { break-after: page; page-break-after: always; }
+      .section { margin-top: 22px; }
+      h2 { font-size: 18pt; }
+      h3 { font-size: 12pt; margin-top: 18px; }
+      p, li { orphans: 3; widows: 3; }
+      table { font-size: 9pt; }
+      .callout, figure, .facts, .steps, .file-tree, tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      a { color: inherit; text-decoration: none; }
+      .no-print { display: none !important; }
+      figcaption { font-size: 8.5pt; }
+    }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <!-- ============ COVER ============ -->
+    <section class="cover" id="top">
+      <div class="cover-top">
+        <p class="cover-eyebrow">Classical guitar · Fretboard trainer</p>
+        <h1>把位练习</h1>
+        <p class="cover-sub">古典吉他五线谱读谱与指板把位对照练习<br>详细使用说明</p>
+        <div class="cover-meta">
+          <span class="pill">版本 1.0.0</span>
+          <span class="pill">离线单页应用</span>
+          <span class="pill">标准调弦 E A D G B E</span>
+          <span class="pill">归档日期 2026-12-07</span>
+        </div>
+      </div>
+
+      <div class="cover-shot">
+        <img src="../preview.png" alt="把位练习应用主界面">
+      </div>
+
+      <div class="cover-bottom">
+        <p>
+          适用：古典吉他初学者 · 读谱与把位衔接训练<br>
+          项目目录：classical-guitar-fretboard-trainer
+        </p>
+        <div class="cover-index">01<small>USER GUIDE</small></div>
+      </div>
+    </section>
+
+    <!-- ============ TOC ============ -->
+    <section class="toc" id="toc">
+      <p class="kicker">Contents</p>
+      <h2>目录</h2>
+      <div class="toc-grid">
+        <a href="#s1"><b>01</b>项目概览</a>
+        <a href="#s2"><b>02</b>快速开始</a>
+        <a href="#s3"><b>03</b>界面导览</a>
+        <a href="#s4"><b>04</b>一次完整练习</a>
+        <a href="#s5"><b>05</b>提示信息怎么读</a>
+        <a href="#s6"><b>06</b>范围、题库与出题规则</a>
+        <a href="#s7"><b>07</b>统计与反馈</a>
+        <a href="#s8"><b>08</b>指板阅读与吉他记谱</a>
+        <a href="#s9"><b>09</b>鼠标、触屏与显示设置</a>
+        <a href="#s10"><b>10</b>声音与快捷键</a>
+        <a href="#s11"><b>11</b>推荐练习方法</a>
+        <a href="#s12"><b>12</b>常见问题</a>
+        <a href="#s13"><b>13</b>数据、保存与隐私</a>
+        <a href="#s14"><b>14</b>文件结构与自定义</a>
+        <a href="#s15"><b>15</b>归档、验证与已知范围</a>
+        <a href="#s16"><b>16</b>附录：速查与练习记录</a>
+      </div>
+      <div class="toc-note">
+        建议第一次使用时先读「快速开始」和「一次完整练习」，五分钟即可上手。之后遇到不确定的提示内容，直接跳到第 5 节查读法。
+      </div>
+    </section>
+
+    <!-- ============ 01 ============ -->
+    <section class="section" id="s1">
+      <p class="kicker">01 · Overview</p>
+      <h2>项目概览</h2>
+      <p class="lead">把位练习是一个面向古典吉他初学者的读谱工具：屏幕随机显示一个五线谱音符，你在指板上找出它对应的弦与品；想不起时，可以展开提示，查看音名、实际发音、推荐按法和全部同音位置。</p>
+
+      <h3>它解决什么问题</h3>
+      <p>读谱和找把位是两件需要同时完成的事。很多人能说出谱面上的音名，却不能在指板上迅速定位；也有人熟悉指板上的音，却不能把音符与五线谱对应起来。这个工具把两者放在同一个画面里，用“看谱 → 找位置 → 得到反馈”的短循环反复训练。</p>
+
+      <h3>适用人群</h3>
+      <ul>
+        <li>已经认识五线谱基本音符，开始学习第一把位或前五品的古典吉他初学者。</li>
+        <li>能读谱但找弦、找品较慢，希望建立快速条件反射的学习者。</li>
+        <li>想练习“同一个音在不同弦上的同音异位”，理解指板结构的进阶学习者。</li>
+        <li>需要一套离线、无广告、题目可重复的日常练习工具的教师或学生。</li>
+      </ul>
+
+      <h3>设计原则</h3>
+      <div class="facts">
+        <div class="fact"><b>随机</b><span>洗牌式题库，组内不连续重复，避免只记住上一题。</span></div>
+        <div class="fact"><b>先想后看</b><span>提示不会自动出现；先自己定位，卡住再展开。</span></div>
+        <div class="fact"><b>一题多解</b><span>答对后展示全部同音位置，建立指板整体感。</span></div>
+      </div>
+      <p class="muted small">应用没有账号、没有联网请求、没有排行榜；打开即练，关闭即走。</p>
+    </section>
+
+    <!-- ============ 02 ============ -->
+    <section class="section page-break" id="s2">
+      <p class="kicker">02 · Quick start</p>
+      <h2>快速开始</h2>
+
+      <h3>直接打开（推荐）</h3>
+      <p>进入项目目录，双击 <code>index.html</code>，使用 Chrome、Edge、Firefox 或 Safari 打开即可。应用是纯静态页面，不需要安装、不需要联网，也没有后端服务。</p>
+
+      <h3>如果浏览器限制本地文件</h3>
+      <p>个别浏览器或安全策略会限制 <code>file://</code> 页面。此时可在项目目录中打开终端，运行：</p>
+      <div class="file-tree">python -m http.server 8000</div>
+      <p>然后访问 <code>http://localhost:8000</code>。关闭终端或按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 即可停止服务。也可以使用任何你熟悉的静态文件服务器。</p>
+
+      <h3>第一次练习：60 秒上手</h3>
+      <ol class="steps">
+        <li><b>看谱面</b><span>谱面卡会显示一个高音谱号音符。先别急着点，读出它的音名和大致音区。</span></li>
+        <li><b>点指板</b><span>在下方指板上点击你认为正确的弦与品。答对会变绿；答错会提示你点到的音。</span></li>
+        <li><b>卡住就看提示</b><span>点「看提示」或按 <kbd>H</kbd>，右侧会显示推荐把位，指板同步出现金圈。</span></li>
+        <li><b>看同音异位</b><span>答对后，金圈会标出这个音在 12 品内的全部位置。比较一下不同弦上的距离。</span></li>
+        <li><b>下一题</b><span>点「下一题」或按 <kbd>空格</kbd>。建议一次练 10–15 分钟，保持专注。</span></li>
+      </ol>
+
+      <div class="callout green">
+        <strong>先选对范围。</strong>第一次使用建议保持默认的「基础把位 0–5 品」和「自然音」。熟悉后再切到「全指板」或打开「加入升号」。
+      </div>
+    </section>
+
+    <!-- ============ 03 ============ -->
+    <section class="section page-break" id="s3">
+      <p class="kicker">03 · Interface</p>
+      <h2>界面导览</h2>
+      <p>整个界面从上到下分为五个区域。下面的截图与说明可以帮助你快速找到每个控件。</p>
+
+      <figure>
+        <img src="../preview.png" alt="应用主界面全貌">
+        <figcaption>主界面：顶部统计与工具栏，中部谱面与提示，底部指板与状态条。</figcaption>
+      </figure>
+
+      <h3>3.1 顶部标题与统计</h3>
+      <p>左侧是应用名称与简介；右侧三个数字依次为「本组完成」「无提示连对」「首次答对率」。这些数字只统计当前页面会话，刷新后归零。具体算法见第 7 节。</p>
+
+      <h3>3.2 练习范围工具栏</h3>
+      <ul>
+        <li><strong>开放把位 0–3 品</strong>：只出空弦到第 3 品能弹出的音，适合刚开始认把位。</li>
+        <li><strong>基础把位 0–5 品</strong>：默认范围，覆盖常见开放和弦与旋律位置。</li>
+        <li><strong>全指板 0–12 品</strong>：加入更高把位，适合进阶与同音异位训练。</li>
+        <li><strong>加入升号 ♯</strong>：题库加入带升号的音；关闭时只练自然音。</li>
+      </ul>
+      <p>切换范围或升号后，当前题会立即更换，题号从第 1 题重新开始；统计不会清空。</p>
+
+      <h3>3.3 谱面卡</h3>
+      <p>谱面卡包含题号、范围标签、高音谱表与音符、三个操作按钮，以及一句当前操作提示。音符可能出现在五线谱内，也可能需要加线（ledger lines）；这是正常的，低音 E 会用到三条下加线。</p>
+
+      <h3>3.4 提示卡</h3>
+      <p>右侧深绿色卡片是提示区。未展开时显示「先自己找一找」；展开后显示音名、实际发音、推荐弦品、同音异位和一句小提示。提示卡不会自动出现，必须由你点击或按快捷键。</p>
+
+      <h3>3.5 指板与状态条</h3>
+      <p>指板上方标有 1–12 品和左侧弦号；底部状态条显示当前反馈。答对、答错、展开提示时，状态条会改变颜色和文案。指板上的金圈、绿圈、红圈含义见第 5 节。</p>
+    </section>
+
+    <!-- ============ 04 ============ -->
+    <section class="section page-break" id="s4">
+      <p class="kicker">04 · Practice loop</p>
+      <h2>一次完整练习</h2>
+
+      <ol class="steps">
+        <li>
+          <b>读谱：先确认谱面音</b>
+          <span>看音符在五线谱上的位置，结合谱号判断音名与八度。谱面左侧如有 ♯，不要漏掉。此时先不要看提示卡。</span>
+        </li>
+        <li>
+          <b>定位：在指板上找一个按法</b>
+          <span>先确定弦，再数品。可以在心里说出“第几弦、第几品”，再点击。点击整个弦与品的交叉区域即可，不需要非常精确。</span>
+        </li>
+        <li>
+          <b>反馈：答对或答错</b>
+          <span>答对时该位置变为绿色，状态条显示“答对了”，并播放实际音高。答错时点击位置短暂变红，状态条显示你点到的音，方便判断是高是低。</span>
+        </li>
+        <li>
+          <b>卡住：展开提示</b>
+          <span>点「看提示」后，推荐把位会用较大的金圈标出，其他同音位置用较小的金色圆圈标出。提示会说明记谱音、实际发音与推荐弦品。</span>
+        </li>
+        <li>
+          <b>复盘：看全部同音位置</b>
+          <span>答对后，指板会用金圈标出 12 品内所有能发出该音的位置。数一数同一音跨了几根弦，观察品位数字如何变化。</span>
+        </li>
+        <li>
+          <b>继续：下一题</b>
+          <span>点「下一题」或按空格。若本题不想做，可点「换一题」；跳过不计入完成数，也不影响正确率。</span>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <strong>「换一题」与「下一题」有什么区别？</strong>未答对时按钮显示「换一题」，只是跳过当前题；答对后按钮变为「下一题」，进入新题。两者都不会重置统计。
+      </div>
+
+      <h3>答题时的三个小习惯</h3>
+      <ul>
+        <li><strong>先说后点：</strong>在心里说出音名与弦品，再点击，避免靠试错。</li>
+        <li><strong>错了先判断方向：</strong>反馈会显示你点到的音，先判断它比目标高还是低，再重新数品。</li>
+        <li><strong>提示后复述：</strong>看完提示，不要立刻点；先复述“这是第几弦第几品”，再点，记忆会更牢。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 05 ============ -->
+    <section class="section page-break" id="s5">
+      <p class="kicker">05 · Reading hints</p>
+      <h2>提示信息怎么读</h2>
+      <p>以谱面音 <strong>E4</strong> 为例：推荐位置是第 4 弦第 2 品，实际发出 E3。下面逐项解释提示卡中的信息。</p>
+
+      <div class="figure-row">
+        <figure>
+          <img src="images/staff-card.png" alt="谱面卡示例">
+          <figcaption>谱面卡：音符位于高音谱表最下方一线，即记谱音 E4。</figcaption>
+        </figure>
+        <figure>
+          <img src="images/hint-panel.png" alt="提示卡示例">
+          <figcaption>提示卡：谱面音、实际发音、推荐弦品与同音异位。</figcaption>
+        </figure>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>提示项</th><th>含义</th><th>E4 示例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>谱面音</td><td>五线谱上写的音名与八度，按吉他记谱法书写。</td><td>E4</td></tr>
+          <tr><td>实际发音</td><td>手指按下后真正听到的音高；比谱面低一个八度。</td><td>E3</td></tr>
+          <tr><td>推荐把位</td><td>优先选择靠近琴头、品位数字较小的按法。</td><td>第 4 弦 · 2 品</td></tr>
+          <tr><td>同音异位</td><td>同一个音在 12 品内的其他弦、品按法。</td><td>5 弦 7 品；6 弦 12 品</td></tr>
+        </tbody>
+      </table>
+
+      <h3>指板上的圆圈</h3>
+      <ul>
+        <li><strong>大金圈：</strong>推荐先找的位置。</li>
+        <li><strong>小金圈：</strong>同一个音的其他可用位置；答对后也会用金圈回顾。</li>
+        <li><strong>绿圈：</strong>你刚刚点对的按法。</li>
+        <li><strong>红圈：</strong>点错了；它会短暂出现，然后消失。</li>
+      </ul>
+
+      <h3>为什么推荐位置不一定是“唯一正确”</h3>
+      <p>吉他指板上同一个音通常有多个按法。提示里的“推荐”只是选择一个容易上手的起点，其他位置同样正确。答对后看到的多枚金圈，就是这个音的全部同音位置。</p>
+
+      <div class="callout terra">
+        <strong>注意：</strong>提示里的“同音异位”只列到第 12 品。实际吉他还可能有更高的同音位置，但不属于本工具的画布范围。
+      </div>
+    </section>
+
+    <!-- ============ 06 ============ -->
+    <section class="section page-break" id="s6">
+      <p class="kicker">06 · Question pool</p>
+      <h2>范围、题库与出题规则</h2>
+
+      <h3>三种练习范围</h3>
+      <table>
+        <thead>
+          <tr><th>范围</th><th>包含品位</th><th>适合阶段</th><th>可能出现的最高记谱音</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>开放把位</td><td>0–3 品</td><td>刚认识空弦与前三品</td><td>G5（一弦 3 品）</td></tr>
+          <tr><td>基础把位</td><td>0–5 品</td><td>常见旋律与开放和弦</td><td>A5（一弦 5 品）</td></tr>
+          <tr><td>全指板</td><td>0–12 品</td><td>进阶、同音异位、八度关系</td><td>E6（一弦 12 品）</td></tr>
+        </tbody>
+      </table>
+
+      <h3>自然音与升号</h3>
+      <p>默认只出自然音（C、D、E、F、G、A、B）。打开「加入升号」后，题库会加入所有黑键音，并用 ♯ 拼写，例如 C♯、F♯、G♯。本工具暂不生成降号异名（如 D♭），以避免同一音高出现两种拼写造成混淆。</p>
+
+      <h3>随机但不连续重复</h3>
+      <p>每次切换范围或升号时，程序会先收集范围内所有可弹奏的唯一音高，洗牌后逐题抽取。一个“牌堆”抽完后重新洗牌，并确保新牌堆的第一题不与上一题重复。因此：</p>
+      <ul>
+        <li>同一个音可能在不同时间再次出现，但不会紧接着重复。</li>
+        <li>题目不是按音高顺序排列，避免依靠位置记忆。</li>
+        <li>每个唯一音高只出现一次，不会因为它在多根弦上可弹就提高出现概率。</li>
+      </ul>
+
+      <h3>题干音与答题位置的关系</h3>
+      <p>题目从当前范围生成，但指板画到 12 品，因此你可以用范围外的同音位置作答。例如在 0–5 品范围遇到 E4，推荐第 4 弦 2 品，但第 6 弦 12 品也正确。提示会把 12 品内所有位置列出，帮助理解指板。</p>
+
+      <div class="callout">
+        <strong>为什么要这样设计？</strong>练习目标是“把谱面音和指板位置对应起来”，而不是限制只能用某个把位。允许多解能让你看到音与音之间的空间关系，也为后续学习换把打基础。
+      </div>
+    </section>
+
+    <!-- ============ 07 ============ -->
+    <section class="section page-break" id="s7">
+      <p class="kicker">07 · Feedback & stats</p>
+      <h2>统计与反馈</h2>
+      <p>顶部三个数字帮助你判断练习质量，而不是只追求题量。</p>
+
+      <table>
+        <thead>
+          <tr><th>指标</th><th>定义</th><th>如何理解</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>本组完成</td><td>本次打开页面后，答对的题目总数；跳过不算。</td><td>衡量练习量，建议每次 10–30 题。</td></tr>
+          <tr><td>无提示连对</td><td>没有看提示、也没有点错，一次答对的连续题数。</td><td>衡量熟练度；答错或看提示会归零。</td></tr>
+          <tr><td>首次答对率</td><td>一次答对题数 ÷ 已完成题数。</td><td>衡量准确率；提示后答对、点错后答对都不计入分子。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>一次答对与提示后答对</h3>
+      <p>如果本题点了「看提示」，或在答对前点错了位置，那么即使最终答对，也会：</p>
+      <ul>
+        <li>增加「本组完成」1 题；</li>
+        <li>不增加「无提示连对」，并把当前连对清零；</li>
+        <li>不增加「首次答对」的分子，因此首次答对率会下降。</li>
+      </ul>
+      <p>这样的统计更接近“独立读谱”的能力。刚开始正确率低是正常的，随着把位熟悉会逐渐上升。</p>
+
+      <h3>状态条的颜色</h3>
+      <ul>
+        <li><strong>浅色（默认）：</strong>等待作答。</li>
+        <li><strong>金色：</strong>提示已展开，金圈为可用位置。</li>
+        <li><strong>绿色：</strong>答对，包含同音异位信息。</li>
+        <li><strong>红色：</strong>答错，显示你点到的音。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 08 ============ -->
+    <section class="section page-break" id="s8">
+      <p class="kicker">08 · Notation & fretboard</p>
+      <h2>指板阅读与吉他记谱</h2>
+
+      <h3>弦序与方向</h3>
+      <p>指板图按演奏者的视角绘制：<strong>第 1 弦（最细的高音 E）在最上方，第 6 弦（最粗的低音 E）在最下方</strong>。左侧数字 1–6 是弦号，旁边的字母是该弦空弦音名。琴头在左，品位数字向右增大。</p>
+
+      <figure>
+        <img src="images/fretboard-card.png" alt="指板界面示例">
+        <figcaption>1 弦在最上；金色圆圈为提示高亮的同音位置；顶部 0–12 为品位。</figcaption>
+      </figure>
+
+      <h3>标准调弦与八度</h3>
+      <table>
+        <thead>
+          <tr><th>弦号</th><th>空弦音名</th><th>记谱音高</th><th>实际发音</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 弦（高音 E）</td><td>E</td><td>E5</td><td>E4</td></tr>
+          <tr><td>2 弦</td><td>B</td><td>B4</td><td>B3</td></tr>
+          <tr><td>3 弦</td><td>G</td><td>G4</td><td>G3</td></tr>
+          <tr><td>4 弦</td><td>D</td><td>D4</td><td>D3</td></tr>
+          <tr><td>5 弦</td><td>A</td><td>A3</td><td>A2</td></tr>
+          <tr><td>6 弦（低音 E）</td><td>E</td><td>E3</td><td>E2</td></tr>
+        </tbody>
+      </table>
+
+      <h3>为什么谱面音比实际音高一个八度</h3>
+      <p>吉他是移调乐器：记谱时使用高音谱号，但实际声音比谱面低八度。这样做是为了让吉他音乐能舒服地写在五线谱内。应用里的「谱面音 / 实际发音」就是帮助你建立这个转换意识。</p>
+
+      <h3>加线与音区</h3>
+      <p>当音符超出五线谱范围时，会使用短横线（加线）辅助读谱。低音 E3（第 6 弦空弦）位于谱表下方，需要三条下加线；高把位的一弦 12 品 E6 则会出现在谱表上方。看到加线时，先数清它与五线谱的距离，再判断八度。</p>
+
+      <h3>音名与八度编号</h3>
+      <p>应用使用科学音高记号：C4 是中央 C，B4 之后的 C 是 C5。谱面音与指板上的「显示音名」都使用这套写法；实际发音则低一个八度。</p>
+    </section>
+
+    <!-- ============ 09 ============ -->
+    <section class="section page-break" id="s9">
+      <p class="kicker">09 · Interaction</p>
+      <h2>鼠标、触屏与显示设置</h2>
+
+      <h3>鼠标 / 触控板</h3>
+      <ul>
+        <li>点击任意弦与品的交叉区域作答；不需要精确点在弦线上。</li>
+        <li>悬停时会显示一个淡色圆圈，提示可点击区域。</li>
+        <li>答对后仍可点击其他同音位置，状态条会确认“这也是同一个音”。</li>
+      </ul>
+
+      <h3>手机 / 平板</h3>
+      <p>窄屏下界面会纵向排列：谱面在上，提示在中，指板在下。指板保留原始宽度，可左右滑动查看全部 12 品。</p>
+      <ul>
+        <li>左侧有一条固定的弦序栏，滑动时仍能看到 1–6 弦，不会跟着跑掉。</li>
+        <li>展开提示后，指板会自动横向滚动，让推荐位置进入视野。</li>
+        <li>换到下一题时，指板回到琴头一侧，避免新题的开放弦位置藏在屏幕外。</li>
+        <li>提示卡会自动滚动到屏幕顶部，方便阅读；向上滑即可回到谱面。</li>
+      </ul>
+
+      <h3>显示音名</h3>
+      <p>指板右上角的「显示音名」打开后，每个弦品位置都会显示记谱音名，例如 <code>C5</code>、<code>F♯4</code>。这是一个“查表模式”，适合：</p>
+      <ul>
+        <li>核对某个位置到底是什么音；</li>
+        <li>观察同一音在不同弦上的分布；</li>
+        <li>刚接触指板时建立空间地图。</li>
+      </ul>
+      <p>正式练习时建议关闭，先靠读谱和数品定位，再打开核对。</p>
+
+      <div class="callout">
+        <strong>触屏小技巧：</strong>指板可横向滑动，但作答是点击。若想移动视野，请从空白处拖动，避免误触某个弦品。
+      </div>
+    </section>
+
+    <!-- ============ 10 ============ -->
+    <section class="section page-break" id="s10">
+      <p class="kicker">10 · Sound & shortcuts</p>
+      <h2>声音与快捷键</h2>
+
+      <h3>试听</h3>
+      <p>点「试听」按钮，应用会用浏览器内置的 Web Audio 合成一个短促的拨弦音。播放的是<strong>实际音高</strong>（比谱面低八度），不是谱面记谱音高。</p>
+      <p>答对时也会轻轻播放一次目标音，帮助把视觉位置和听觉印象连起来。浏览器通常要求先有一次用户操作才能播放声音；点击按钮即可解锁。</p>
+
+      <h3>快捷键</h3>
+      <table>
+        <thead>
+          <tr><th>按键</th><th>功能</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>H</kbd></td><td>看提示</td><td>展开右侧提示并高亮指板。</td></tr>
+          <tr><td><kbd>P</kbd></td><td>试听</td><td>播放当前题的实际音高。</td></tr>
+          <tr><td><kbd>空格</kbd></td><td>下一题</td><td>焦点不在按钮上时生效。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>没有声音怎么办</h3>
+      <ul>
+        <li>先点击页面任意按钮或指板，让浏览器解锁音频。</li>
+        <li>检查系统音量、浏览器标签页是否静音。</li>
+        <li>部分浏览器在无用户操作的自动播放策略下会静音；手动点「试听」通常可以恢复。</li>
+        <li>如果仍然无声，不影响读谱和把位练习，可继续使用。</li>
+      </ul>
+    </section>
+
+    <!-- ============ 11 ============ -->
+    <section class="section page-break" id="s11">
+      <p class="kicker">11 · Practice plan</p>
+      <h2>推荐练习方法</h2>
+      <p>工具本身只提供题目和反馈，进步来自稳定的短时练习。以下方案可作为参考，按自己的时间调整。</p>
+
+      <h3>10–15 分钟日常练习</h3>
+      <ol class="steps">
+        <li><b>热身 2 分钟：自然音 0–5 品</b><span>关闭提示和音名，只求准确，不求速度。每题先在心里说出弦号与品数。</span></li>
+        <li><b>主练 8 分钟：一题一复盘</b><span>答错时不要立刻点下一题，先看反馈里你点到的音，判断高了还是低了，再找一次。</span></li>
+        <li><b>提示复盘 3 分钟</b><span>专门练今天卡住的音：看提示后遮住提示，再自己点一次同音位置。</span></li>
+        <li><b>收尾 2 分钟：同音异位</b><span>答对后观察金圈，挑一个“隔了三根弦”的同音位置，说出它的弦品。</span></li>
+      </ol>
+
+      <h3>分阶段目标</h3>
+      <table>
+        <thead>
+          <tr><th>阶段</th><th>范围</th><th>目标</th><th>建议指标</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>第 1 周</td><td>0–3 品，自然音</td><td>看到谱面能反应出弦与品</td><td>首次答对率 60% 左右</td></tr>
+          <tr><td>第 2–3 周</td><td>0–5 品，自然音</td><td>减少数品时间，能说出音名</td><td>首次答对率 80% 左右</td></tr>
+          <tr><td>第 4 周起</td><td>0–5 品 + 升号</td><td>升号不漏、同音位置能比较</td><td>连对 8–10 题</td></tr>
+          <tr><td>进阶</td><td>0–12 品</td><td>跨把位定位、理解八度关系</td><td>能说出同音异位规律</td></tr>
+        </tbody>
+      </table>
+
+      <h3>三个不要</h3>
+      <ul>
+        <li><strong>不要只点不读：</strong>先读谱再点，否则练成的是位置记忆。</li>
+        <li><strong>不要一卡就点提示：</strong>先尝试回忆 10 秒，再展开提示，保留思考过程。</li>
+        <li><strong>不要追求长时连练：</strong>注意力下降后正确率会失真，10–15 分钟高质量练习更有效。</li>
+      </ul>
+
+      <div class="callout green">
+        <strong>和老师配合：</strong>把常错的音记在附录的练习记录表里，下次上课请老师示范这些把位的实际按法、指法和换把路线。
+      </div>
+    </section>
+
+    <!-- ============ 12 ============ -->
+    <section class="section page-break" id="s12">
+      <p class="kicker">12 · FAQ</p>
+      <h2>常见问题</h2>
+
+      <h3>1. 打开后没有题目 / 页面空白？</h3>
+      <p>确认使用的是现代浏览器，并直接打开项目根目录的 <code>index.html</code>。如果浏览器阻止本地脚本，请用第 2 节的本地服务器方式。不要单独移动 <code>index.html</code> 而不带 <code>app.js</code> 和 <code>styles.css</code>。</p>
+
+      <h3>2. 为什么提示的位置和我老师教的不一样？</h3>
+      <p>同一个音通常有多个按法。应用按“品位数字最小、优先高音弦”的规则推荐一个起点，不涉及具体指法、手型和换把安排。老师可能会根据乐句选择不同把位，这是正常的。可以把提示看作“可选位置之一”。</p>
+
+      <h3>3. 范围选 0–5 品，为什么提示里有 7 品、12 品？</h3>
+      <p>题目从 0–5 品生成，但“同音异位”会列出该音在 12 品内的全部位置。这样可以看到同一音如何跨弦移动。实际作答时，点这些位置也算正确。</p>
+
+      <h3>4. 统计为什么刷新后清零？</h3>
+      <p>「本组完成」「无提示连对」「首次答对率」只存在于当前页面会话，刷新或关闭标签页后重新开始。练习范围、升号和显示音名会保存在浏览器中。</p>
+
+      <h3>5. 为什么正确率突然下降？</h3>
+      <p>只要看过提示或在答对前点错，本题就不计入“首次答对”。这是有意设计的：它衡量的是独立读谱能力，而不是最终是否找到答案。</p>
+
+      <h3>6. 为什么只有升号，没有降号？</h3>
+      <p>当前版本只生成 ♯ 拼写，覆盖自然音与升号调。降号是同一音高的另一种写法，加入后会让“音名”和“同音异位”同时出现两种拼写，增加初学阶段的混淆。后续如有需要可以扩展调号与降号模式。</p>
+
+      <h3>7. 手机指板只显示一部分？</h3>
+      <p>手机屏幕较窄，指板会保持可读宽度并允许左右滑动。左侧弦序栏固定不动，下方有“左右滑动查看全部品位”的提示。展开提示后会自动滚到推荐品位。</p>
+
+      <h3>8. 为什么实际发音比谱面低？</h3>
+      <p>这是吉他的记谱传统：吉他谱比实音高八度。应用在提示中同时显示两者，是为了让你在“看谱找位置”时逐步建立八度转换意识，而不是被它绊住。</p>
+
+      <h3>9. 可以修改调弦或增加品数吗？</h3>
+      <p>可以，但需要编辑 <code>app.js</code> 顶部的 <code>STRINGS</code>、<code>MAX_FRET</code> 等参数。修改前请备份原文件；指板的 SVG 几何、五线谱加线和同音异位计算都与这些参数相关，非必要不建议直接改。</p>
+
+      <h3>10. 需要联网吗？会上传练习数据吗？</h3>
+      <p>不需要联网，也不会向任何服务器上传数据。应用没有分析脚本、账号或云同步。唯一的本地存储是浏览器 <code>localStorage</code> 里的三项设置。</p>
+    </section>
+
+    <!-- ============ 13 ============ -->
+    <section class="section page-break" id="s13">
+      <p class="kicker">13 · Data & privacy</p>
+      <h2>数据、保存与隐私</h2>
+
+      <h3>保存在哪里</h3>
+      <p>应用使用浏览器 <code>localStorage</code> 保存三个设置：</p>
+      <ul>
+        <li><code>maxFret</code>：练习范围（3 / 5 / 12）。</li>
+        <li><code>accidentals</code>：是否加入升号。</li>
+        <li><code>showNames</code>：是否在指板上显示音名。</li>
+      </ul>
+      <p>存储键名为 <code>classical-guitar-fretboard-v1</code>。统计数据不写入本地存储，仅存在于当前页面内存。</p>
+
+      <h3>如何恢复默认</h3>
+      <ul>
+        <li>在浏览器开发者工具中清除该页面的站点数据；或</li>
+        <li>清除浏览器中此文件的本地存储；或</li>
+        <li>换一个浏览器 / 无痕窗口打开。</li>
+      </ul>
+      <p>清除后，练习范围回到默认的 0–5 品，升号和显示音名关闭。</p>
+
+      <h3>隐私</h3>
+      <p>应用完全离线运行，不收集姓名、设备信息、练习记录或任何遥测数据。所有音高计算、题目生成和音频合成都发生在本地浏览器中。</p>
+
+      <h3>多标签页</h3>
+      <p>同时打开多个标签页时，各标签页的统计互不影响；设置变更可能通过浏览器存储同步到新打开的页面，但已打开的页面不会实时刷新。建议一次只用一个标签页练习。</p>
+    </section>
+
+    <!-- ============ 14 ============ -->
+    <section class="section page-break" id="s14">
+      <p class="kicker">14 · Files & customization</p>
+      <h2>文件结构与自定义</h2>
+
+      <div class="file-tree">classical-guitar-fretboard-trainer/
+├─ index.html                 页面结构、提示区、指板容器
+├─ styles.css                 视觉样式、响应式布局、打印样式
+├─ app.js                     音高映射、SVG 绘制、题库、交互、音频
+├─ README.md                  快速上手与项目说明
+├─ preview.png                主界面截图
+├─ preview-hint.png           提示展开状态截图
+├─ 归档清单.md                文件清单、校验和、验证记录
+└─ docs/
+   ├─ 使用说明.html           本说明的网页版
+   ├─ 使用说明.pdf            本说明的打印 / 阅读版
+   └─ images/                 说明文档使用的界面插图</div>
+
+      <h3>核心参数（app.js 顶部）</h3>
+      <table>
+        <thead>
+          <tr><th>参数</th><th>作用</th><th>默认值 / 注意</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>STRINGS</code></td><td>六根弦的空弦记谱 MIDI 音高、弦号与显示名。</td><td>标准调弦；修改后指板与题库会一起变化，但音名假设仍需核对。</td></tr>
+          <tr><td><code>MAX_FRET</code></td><td>指板绘制与同音异位计算的上限。</td><td>12；改大后需要同时调整 SVG 宽度与品线布局。</td></tr>
+          <tr><td><code>STAFF</code></td><td>五线谱的横纵坐标、线距、音符 x 位置。</td><td>若改动画布尺寸，需同步检查加线与谱号位置。</td></tr>
+          <tr><td><code>FB</code></td><td>指板弦距、品位范围、琴颈矩形。</td><td>影响点击热区与弦序栏对齐。</td></tr>
+          <tr><td><code>STORAGE_KEY</code></td><td>本地设置存储键。</td><td>改键名会让旧设置失效，相当于恢复默认。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>修改建议</h3>
+      <ul>
+        <li>先复制整个项目目录作为备份，再编辑。</li>
+        <li>只改数据（如调弦）时，先在「显示音名」模式下核对每一弦的空弦音。</li>
+        <li>若改 <code>MAX_FRET</code>，检查指板右边缘、品号文字与点击热区是否仍然对齐。</li>
+        <li>改动后在桌面和手机宽度各测试一次：出题、提示、答对、答错、换题、刷新。</li>
+      </ul>
+
+      <div class="callout">
+        <strong>不想改代码？</strong>也可以直接用浏览器打开 <code>index.html</code> 练习，所有功能都不需要构建工具、npm 或服务器。
+      </div>
+    </section>
+
+    <!-- ============ 15 ============ -->
+    <section class="section page-break" id="s15">
+      <p class="kicker">15 · Archive & verification</p>
+      <h2>归档、验证与已知范围</h2>
+
+      <h3>归档信息</h3>
+      <table>
+        <thead>
+          <tr><th>项目</th><th>内容</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>项目名称</td><td>把位练习 · 古典吉他读谱找音</td></tr>
+          <tr><td>目录名</td><td><code>classical-guitar-fretboard-trainer</code></td></tr>
+          <tr><td>版本</td><td>1.0.0</td></tr>
+          <tr><td>归档日期</td><td>2026-12-07</td></tr>
+          <tr><td>运行方式</td><td>静态 HTML + CSS + JavaScript，无外部依赖</td></tr>
+          <tr><td>数据与隐私</td><td>完全离线，无网络请求，无遥测</td></tr>
+        </tbody>
+      </table>
+
+      <h3>本次验证记录</h3>
+      <ul>
+        <li>使用无头 Chrome 加载页面，检查控制台无 JavaScript 异常。</li>
+        <li>在 0–5 品自然音范围随机完成 60 题，一题一题从五线谱读取音高并点击指板验证。</li>
+        <li>在 0–12 品、含升号范围随机完成 80 题，覆盖最高音 E6、最低音 E3、加线与升号。</li>
+        <li>模拟真实鼠标点击指板，验证透明热区可正常接收点击。</li>
+        <li>在 390 × 844 手机视口检查纵向布局、横向滚动、固定弦序栏和提示自动定位。</li>
+        <li>检查第 12 品、双品位记号、低音 E3 的三条下加线与高音 E6 的上加线绘制。</li>
+      </ul>
+
+      <h3>已知范围与限制</h3>
+      <ul>
+        <li>指板只画到第 12 品；不包含 12 品以上的同音位置。</li>
+        <li>升号题库只使用 ♯ 拼写，不生成降号异名。</li>
+        <li>统计只在当前页面会话内累计，不做长期曲线或错题本。</li>
+        <li>推荐把位按“品位数字最小”选择，不代表老师指定的乐句指法。</li>
+        <li>未针对屏幕阅读器做完整的指板键盘导航；主要交互依赖鼠标或触屏。</li>
+      </ul>
+
+      <p class="muted small">完整文件清单与 SHA-256 校验和见项目根目录的 <code>归档清单.md</code>。</p>
+    </section>
+
+    <!-- ============ 16 ============ -->
+    <section class="section page-break" id="s16">
+      <p class="kicker">16 · Appendix</p>
+      <h2>附录：速查与练习记录</h2>
+
+      <h3>一页速查</h3>
+      <div class="facts">
+        <div class="fact"><b>E A D G B E</b><span>六弦至一弦标准调弦</span></div>
+        <div class="fact"><b>1 弦在上</b><span>指板图第一弦在最上方</span></div>
+        <div class="fact"><b>记谱高八度</b><span>谱面 C4 实音 C3</span></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>操作</th><th>方式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>作答</td><td>点击指板任意弦与品</td></tr>
+          <tr><td>看提示</td><td>点「看提示」或按 <kbd>H</kbd></td></tr>
+          <tr><td>试听</td><td>点「试听」或按 <kbd>P</kbd></td></tr>
+          <tr><td>下一题</td><td>点「下一题 / 换一题」或按 <kbd>空格</kbd></td></tr>
+          <tr><td>查音名</td><td>打开指板右上角「显示音名」</td></tr>
+          <tr><td>切范围</td><td>顶部「开放把位 / 基础把位 / 全指板」</td></tr>
+        </tbody>
+      </table>
+
+      <h3>练习记录表（可打印）</h3>
+      <table>
+        <thead>
+          <tr><th>日期</th><th>范围 / 模式</th><th>题数</th><th>首次答对率</th><th>今天卡住的音 / 备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table>
+
+      <h3>术语小表</h3>
+      <table>
+        <thead>
+          <tr><th>术语</th><th>解释</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>把位</td><td>左手在指板上的大致位置；本工具主要用“第几弦第几品”表示具体按法。</td></tr>
+          <tr><td>同音异位</td><td>同一个音高在指板上的不同弦、不同品按法。</td></tr>
+          <tr><td>空弦</td><td>左手不按品，直接拨响的弦。</td></tr>
+          <tr><td>加线</td><td>五线谱上下方为超出谱表的音临时添加的短横线。</td></tr>
+          <tr><td>实际发音</td><td>吉他真正发出的音高；比记谱音低八度。</td></tr>
+        </tbody>
+      </table>
+
+      <p class="footer-note">
+        把位练习 · 古典吉他读谱找音 · 使用说明 1.0.0<br>
+        项目目录：classical-guitar-fretboard-trainer · 2026-12-07<br>
+        本项目为离线学习工具，无外部依赖与网络请求。
+      </p>
+    </section>
+  </main>
+</body>
+</html>
